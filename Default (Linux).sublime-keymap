@@ -1,0 +1,9 @@
+[
+    {
+        "keys": ["f4"],
+        "command": "save_and_custom_build",
+        "args": {
+            "build_system": "Packages/User/MyCustomLinuxBuild.sublime-build"
+        }
+    }
+]

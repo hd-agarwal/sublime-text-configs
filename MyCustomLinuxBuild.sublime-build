@@ -1,0 +1,3 @@
+{
+    "shell_cmd": "FILE_PATH=\"$file\" INPUT_FILE_PATH=\"$packages/User/helper-files/input.txt\" OUTPUT_FILE_PATH=\"$packages/User/helper-files/output.txt\" bash $packages/User/helper-files/builder-script.sh"
+}
