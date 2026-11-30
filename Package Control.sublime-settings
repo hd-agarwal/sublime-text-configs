@@ -1,6 +1,10 @@
 {
 	"installed_packages":
 	[
-		"Package Control"
-	]
+		"A File Icon",
+		"Package Control",
+	],
+	"in_process_packages":
+	[
+	],
 }
