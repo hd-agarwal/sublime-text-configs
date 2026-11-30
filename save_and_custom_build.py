@@ -6,20 +6,6 @@ PENDING_BUILD = {}
 
 class SaveAndCustomBuildCommand(sublime_plugin.WindowCommand):
     def run(self, build_system):
-#        current_os = sublime.platform()
-#        arch = sublime.arch()
-#        
-#        platform = "linux"
-#        
-#        if current_os == "windows":
-#            print("Running on Windows ({})".format(arch))
-#            platform = "windows"
-#        elif current_os == "osx":
-#            print("Running on macOS ({})".format(arch))
-#            platform = "osx"
-#        elif current_os == "linux":
-#            print("Running on Linux ({})".format(arch))
-#            platform = "linux"
         view = self.window.active_view()
         if not view:
             return
