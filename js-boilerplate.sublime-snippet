@@ -1,0 +1,52 @@
+<snippet>
+	<content><![CDATA[//${1:https://}
+/************* KEEP BELOW CODE AS IT IS *********************/
+process.stdin.resume();
+process.stdin.setEncoding('utf-8');
+
+let inputString = '';
+let currentLine = 0;
+
+process.stdin.on('data', inputStdin => {
+	inputString += inputStdin;
+});
+
+process.stdin.on('end', _ => {
+	inputString = inputString.trim().split('\n').map(string => {
+		return string.trim();
+	});
+	main();
+});
+
+function readLine() {
+	return inputString[currentLine++];
+}
+
+function readInt() {
+	return parseInt(readLine());
+}
+
+function readIntArray() {
+	return readLine().split(" ").map(num => parseInt(num));
+}
+
+/****** BELOW HERE START WRITING YOUR CODE IN main() FUNCTION   ***************************************/
+/**
+ * Use "readLine()" function for input, which will return a string consisting the entire line, so accordingly split the string when required.
+ * Use "readInt()" function to read a single integer from a complete line.
+ * Use "readIntArray()" function to read an array on a single line separated with spaces.
+ *
+ * Use console.log() to output
+ * 
+ * NOTE: for (v in arr) gives index and not the values in v
+ */
+
+function main() {
+	let t = readInt();
+	while(t--) {
+		]]></content>
+	<!-- Optional: Set a tabTrigger to define how to trigger the snippet -->
+	<tabTrigger>js</tabTrigger>
+	<!-- Optional: Set a scope to limit where the snippet will trigger -->
+	<!-- <scope>source.python</scope> -->
+</snippet>

@@ -1,0 +1,24 @@
+<snippet>
+	<content><![CDATA[#${1:https://}
+from sys import stdin, stdout, maxsize
+import math
+
+#	use this function just like you would use 'input()'
+#	(for Fast Input)
+def fin():
+	s=stdin.readline()
+	return s[0:len(s)-1]
+
+#	use this function just like you would use 'print()'
+#	(for Fast Output)
+def fout(x="", end="\n"):
+	stdout.write(str(x) + str(end))
+
+t = int(fin())
+for i in range(t):
+	]]></content>
+	<!-- Optional: Set a tabTrigger to define how to trigger the snippet -->
+	<tabTrigger>py</tabTrigger>
+	<!-- Optional: Set a scope to limit where the snippet will trigger -->
+	<!-- <scope>source.python</scope> -->
+</snippet>
