@@ -1,6 +1,9 @@
 #!/bin/bash
 
-JAVA_BIN="$HOME/.sdkman/candidates/java/current/bin"
+
+export JAVA_HOME="$HOME/.sdkman/candidates/java/current"
+export PATH="$JAVA_HOME/bin:$HOME/.sdkman/candidates/kotlin/current/bin:$PATH"
+JAVA_BIN="$JAVA_HOME/bin"
 
 FILE_NAME=$FILE_PATH
 FILE_EXTENSION=${FILE_NAME##*.}
@@ -120,12 +123,12 @@ setup_node
 
 format_document () {
 	start=`date +%s%3N`
-	$FORMAT_CMD
+	format_output=$(eval $FORMAT_CMD 2>&1)
 	format_response_code=$?
 	end=`date +%s%3N`
 	timeTaken=`expr $end - $start`
 	TOTAL_TIME=`expr $TOTAL_TIME + $timeTaken`
-	[ $format_response_code -eq 0 ] && print_table_row "💫️ Code formatting successful" "$(format_time $timeTaken)" || print_table_row "🤖️ Could not format code. ERROR CODE: $?" "$(format_time $timeTaken)"
+	[ $format_response_code -eq 0 ] && print_table_row "💫️ Code formatting successful  ($format_output)" "$(format_time $timeTaken)" || print_table_row "🤖️ Could not format code. ERROR CODE: $format_response_code" "$(format_time $timeTaken)"
 }
 
 compile_and_run () {
@@ -173,8 +176,7 @@ case "$FILE_EXTENSION" in
 	"java")
 		LANGUAGE_PRETTY_NAME="Java"
 		EXECUTABLE_FILE=$(basename "$FILE_PATH" .java)
-		#FORMAT_CMD="npx prettier $FILE_PATH --write --plugin=prettier-plugin-java --print-width=200 --tab-width=4 --use-tabs=true"
-		FORMAT_CMD=""
+		FORMAT_CMD="npx prettier $FILE_PATH --write --plugin=prettier-plugin-java --print-width=200 --tab-width=4 --use-tabs=true"
 		COMPILATION_CMD="$JAVA_BIN/javac $FILE_PATH"
 		EXECUTION_CMD="
 			"$JAVA_BIN/java" $EXECUTABLE_FILE
@@ -197,7 +199,7 @@ case "$FILE_EXTENSION" in
 	"cpp")
 		LANGUAGE_PRETTY_NAME="C++"
 		EXECUTABLE_FILE=$(basename "$FILE_PATH" .cpp)
-		FORMAT_CMD=""
+		FORMAT_CMD="clang-format -i --style='{ColumnLimit: 200, IndentWidth: 4, TabWidth: 4, UseTab: Always}' \"$FILE_PATH\""
 		COMPILATION_CMD="g++ $FILE_PATH -o $EXECUTABLE_FILE"
 		EXECUTION_CMD="
 			./$EXECUTABLE_FILE
@@ -212,13 +214,13 @@ case "$FILE_EXTENSION" in
 		BEFORE_EXECUTION_MSG="✅️ Running..."
 		AFTER_COMPILE_MSG="🆗️ Compilation successful"
 		COMPILATION_ERR_MSG="🔴️ Compilation error"
-#		format_document
+		format_document
 		compile_and_run
 		;;
 	"kt")
 		LANGUAGE_PRETTY_NAME="Kotlin"
 		EXECUTABLE_FILE=$(basename "$FILE_PATH" .kt)
-#		FORMAT_CMD="npx prettier $FILE_PATH --write --plugin=prettier-plugin-kotlin --print-width=200 --tab-width=4 --use-tabs=true --log-level=silent"
+		FORMAT_CMD="JAVA_TOOL_OPTIONS=\"--sun-misc-unsafe-memory-access=allow\"npx prettier $FILE_PATH --write --plugin=prettier-plugin-kotlin --print-width=200 --tab-width=4 --use-tabs=true"
 		COMPILATION_CMD="kotlinc $FILE_PATH -include-runtime -d "$EXECUTABLE_FILE.jar""
 		EXECUTION_CMD="
 			"$JAVA_BIN/java" -jar "$EXECUTABLE_FILE.jar"
