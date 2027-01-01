@@ -14,7 +14,19 @@ def fin():
 def fout(x="", end="\n"):
 	stdout.write(str(x) + str(end))
 
-t = int(fin())
+#	function to read int
+def readInt():
+	return int(fin())
+
+#	function to read int array
+def readIntArray():
+	return list(map(int, fin().split()))
+
+#	function to read line as string
+def readLine():
+	return fin()
+
+t = readInt()
 for i in range(t):
 	]]></content>
 	<!-- Optional: Set a tabTrigger to define how to trigger the snippet -->
